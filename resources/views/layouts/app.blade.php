@@ -1,5 +1,19 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#6F1225"><title>@yield('title','Costa Living — thoughtful stays in Bangalore')</title><meta name="description" content="Thoughtfully designed homes for meaningful stays in Bangalore. Find your Costa Living home."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">@vite(['resources/css/app.css','resources/js/app.js'])</head>
-<body><header class="site-header" x-data="{open:false,solid:window.scrollY>30}" @scroll.window="solid=window.scrollY>30" :class="{'is-solid':solid,'menu-open':open}"><a href="{{ route('home') }}" class="brand"><img class="logo-light" src="/images/costa-logo-maroon.svg" alt="Costa Living"><img class="logo-dark" src="/images/costa-logo-cream.svg" alt="Costa Living"></a><button class="menu-toggle" @click="open=!open" aria-label="Toggle navigation"><span></span><span></span></button><nav :class="{'nav-open':open}"><a href="{{ route('stays') }}">Stays</a><a href="{{ route('about') }}">Our story</a><a href="{{ route('contact') }}">Contact</a><a class="button button-small" href="{{ route('stays') }}">Find your stay <span>↗</span></a></nav></header>
-@yield('content')
-<footer class="footer"><div class="footer-top"><div><img src="/images/costa-logo-cream.svg" alt="Costa Living" class="footer-logo"><p>Thoughtful homes.<br>Meaningful stays.</p></div><div class="footer-links"><span class="eyebrow">EXPLORE</span><a href="{{ route('stays') }}">All stays</a><a href="{{ route('about') }}">Our story</a><a href="{{ route('contact') }}">Get in touch</a></div><div class="footer-links"><span class="eyebrow">SAY HELLO</span><a href="mailto:stay@costaliving.in">stay@costaliving.in</a><a href="https://instagram.com/costalivingbangalore" target="_blank" rel="noopener">Instagram ↗</a><span>Bangalore, India</span></div><div class="footer-note">Come as you are.<br><em>Stay a little longer.</em></div></div><div class="footer-bottom"><span>© {{ date('Y') }} Costa Living</span><span>MADE WITH INTENTION IN BANGALORE <i>◆</i></span></div></footer></body></html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#0E0E0E">
+    <title>@yield('title', 'Costa Living — premium stays in Bangalore')</title>
+    <meta name="description" content="@yield('description', 'Serviced apartments, hotel rooms and colive spaces in Bangalore. Stay Beyond Ordinary with Costa Living.')">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body>
+    <x-header />
+    @yield('content')
+    <x-footer />
+</body>
+</html>
